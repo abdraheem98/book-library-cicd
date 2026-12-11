@@ -98,5 +98,37 @@
                 <version>4.0.0.4121</version>
             </plugin>
         </plugins>
+
+        <plugin>
+            <groupId>org.owasp</groupId>
+            <artifactId>dependency-check-maven</artifactId>
+            <version>13.0.0</version>
+
+            <configuration>
+
+                <!-- Genrate All reports -->
+                <format>ALL</format>
+
+                <!-- Fail if CVSS is 7 or higher -->
+                <failBuildOnCVSS>7.0</failBuildOnCVSS>
+
+                <!--Report Location-->
+                <outputDirectory>${project.build.directory}/dependency-check-report</outputDirectory>
+
+                <!--Read NVD Keys-->
+                <nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+            </configuration>
+
+            <executions>
+                <execution>
+                    <id>dependency-security-scan</id>
+                    <phase>verify</phase>
+                    <goals>
+                        <goal>check</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+        
     </build>
 </project>
